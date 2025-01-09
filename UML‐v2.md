@@ -27,7 +27,7 @@
 * Ces relations traduisent une autonomie dans le cycle de vie des Élèves et du Professeur, distincte de la Classe.
 * Implémentation : Les Élèves et le Professeur sont instanciés en dehors de la classe Classe et passés comme paramètres à ses méthodes pour établir la relation.
 
-## Association :
+## composition :
 * Classe et Coordonnees :
 * Une composition est utilisée ici car les Coordonnées (adresse, téléphone) sont une partie intégrante d’un Élève, d’un Professeur ou d’une Classe. Les Coordonnées n’existent pas indépendamment de ces objets, et elles sont supprimées en même temps que leur propriétaire.
 * Implémentation : Les Coordonnées sont représentées par une instance de la classe Coordonnees, créée et gérée directement dans les classes Eleve, Professeur ou Classe.
