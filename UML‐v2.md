@@ -9,7 +9,7 @@
 * Animal et Habitat :
 * Une agrégation est utilisée car un Habitat peut exister indépendamment des Animaux qui y vivent. Par exemple, un enclos ou une forêt continue d’exister même si aucun Animal ne s’y trouve.
 * La relation est plus faible que la composition, car un Habitat n’est pas une partie essentielle de l’Animal.
-* Implémentation : L'Habitat est instancié en dehors de la classe Animal et passé comme paramètre au constructeur.
+* Implémentation :  L'Habitat est instancié en dehors de la classe Animal et passé comme paramètre au constructeur
 
 ## Cardinalité :
 * Chaque Animal a :
@@ -20,15 +20,17 @@
 
 # Classe
 
-## Composition :
+## agrégation :
 * Classe et Eleves, Classe et Professeur :
-* La relation est une composition car les Eleves et le Professeur sont des parties intégrantes d’une Classe. Une Classe ne peut pas exister sans au moins un Professeur et un Eleve. Si la Classe est supprimée, la relation avec les Eleves et le Professeur disparaît.
-* Implémentation : Les listes d’Eleves et l’attribut Professeur sont créés et gérés directement dans la classe Classe.
+* Une Classe peut exister sans qu’un Professeur ou des Élèves y soient assignés immédiatement.
+* Les Élèves et le Professeur continuent d'exister indépendamment si la Classe est supprimée.
+* Ces relations traduisent une autonomie dans le cycle de vie des Élèves et du Professeur, distincte de la Classe.
+* Implémentation : Les Élèves et le Professeur sont instanciés en dehors de la classe Classe et passés comme paramètres à ses méthodes pour établir la relation.
 
 ## Association :
 * Classe et Coordonnees :
-* Une association est utilisée ici car les Coordonnees (adresse, téléphone) sont des propriétés d’un Eleve, d’un Professeur ou d’une Classe. Cette relation est simple et ne dépend pas du cycle de vie des objets.
-* Implémentation : Les coordonnées sont représentées par un attribut ou une instance de la classe Coordonnees.
+* Une composition est utilisée ici car les Coordonnées (adresse, téléphone) sont une partie intégrante d’un Élève, d’un Professeur ou d’une Classe. Les Coordonnées n’existent pas indépendamment de ces objets, et elles sont supprimées en même temps que leur propriétaire.
+* Implémentation : Les Coordonnées sont représentées par une instance de la classe Coordonnees, créée et gérée directement dans les classes Eleve, Professeur ou Classe.
 
 ## Cardinalité :
 
